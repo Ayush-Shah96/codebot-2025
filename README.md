@@ -2,36 +2,38 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Topological Sort
+## 📌 Binary Tree Level Order Traversal
 
-**Category:** Graph
+**Category:** Binary Tree
 
-**Updated:** Sat, 28 Nov 2026 19:34:19 GMT
+**Updated:** Sun, 29 Nov 2026 01:52:40 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function topologicalSort(graph) {
-  const visited = new Set();
+function levelOrder(root) {
+  if (!root) return [];
+
   const result = [];
+  const queue = [root];
 
-  function dfs(node) {
-    if (visited.has(node)) return;
+  while (queue.length > 0) {
+    const levelSize = queue.length;
+    const level = [];
 
-    visited.add(node);
+    for (let i = 0; i < levelSize; i++) {
+      const node = queue.shift();
 
-    for (const neighbor of graph[node] || []) {
-      dfs(neighbor);
+      level.push(node.value);
+
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
     }
 
-    result.push(node);
+    result.push(level);
   }
 
-  for (const node in graph) {
-    dfs(node);
-  }
-
-  return result.reverse();
+  return result;
 }
 ```
 
