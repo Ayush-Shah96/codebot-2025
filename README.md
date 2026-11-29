@@ -2,52 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Dijkstra's Algorithm
+## 📌 Reverse Linked List
 
-**Category:** Graph
+**Category:** Linked List
 
-**Updated:** Sun, 29 Nov 2026 11:32:37 GMT
+**Updated:** Sun, 29 Nov 2026 19:57:40 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function dijkstra(graph, start) {
-  const distances = {};
-  const visited = new Set();
+function reverseLinkedList(head) {
+  let previous = null;
+  let current = head;
 
-  for (const node in graph) {
-    distances[node] = Infinity;
+  while (current !== null) {
+    const next = current.next;
+
+    current.next = previous;
+    previous = current;
+    current = next;
   }
 
-  distances[start] = 0;
-
-  while (visited.size < Object.keys(graph).length) {
-    let current = null;
-
-    for (const node in distances) {
-      if (
-        !visited.has(node) &&
-        (current === null || distances[node] < distances[current])
-      ) {
-        current = node;
-      }
-    }
-
-    if (current === null) break;
-
-    visited.add(current);
-
-    for (const neighbor in graph[current]) {
-      const distance =
-        distances[current] + graph[current][neighbor];
-
-      if (distance < distances[neighbor]) {
-        distances[neighbor] = distance;
-      }
-    }
-  }
-
-  return distances;
+  return previous;
 }
 ```
 
