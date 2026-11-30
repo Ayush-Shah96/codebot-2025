@@ -2,28 +2,29 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Reverse Linked List
+## 📌 Two Sum
 
-**Category:** Linked List
+**Category:** Arrays
 
-**Updated:** Sun, 29 Nov 2026 19:57:40 GMT
+**Updated:** Mon, 30 Nov 2026 02:27:03 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function reverseLinkedList(head) {
-  let previous = null;
-  let current = head;
+function twoSum(nums, target) {
+  const map = new Map();
 
-  while (current !== null) {
-    const next = current.next;
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
 
-    current.next = previous;
-    previous = current;
-    current = next;
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+
+    map.set(nums[i], i);
   }
 
-  return previous;
+  return [];
 }
 ```
 
