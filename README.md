@@ -2,29 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Two Sum
+## 📌 Sieve of Eratosthenes
 
-**Category:** Arrays
+**Category:** Math
 
-**Updated:** Mon, 30 Nov 2026 02:27:03 GMT
+**Updated:** Mon, 30 Nov 2026 12:58:09 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function twoSum(nums, target) {
-  const map = new Map();
+function findPrimes(n) {
+  const isPrime = Array(n + 1).fill(true);
 
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
+  isPrime[0] = false;
+  isPrime[1] = false;
 
-    if (map.has(complement)) {
-      return [map.get(complement), i];
+  for (let i = 2; i * i <= n; i++) {
+    if (isPrime[i]) {
+      for (let j = i * i; j <= n; j += i) {
+        isPrime[j] = false;
+      }
     }
-
-    map.set(nums[i], i);
   }
 
-  return [];
+  return isPrime
+    .map((value, index) => (value ? index : null))
+    .filter(value => value !== null);
 }
 ```
 
