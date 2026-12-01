@@ -2,32 +2,27 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Sieve of Eratosthenes
+## 📌 Bubble Sort
 
-**Category:** Math
+**Category:** Sorting
 
-**Updated:** Mon, 30 Nov 2026 12:58:09 GMT
+**Updated:** Tue, 01 Dec 2026 05:31:41 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function findPrimes(n) {
-  const isPrime = Array(n + 1).fill(true);
+function bubbleSort(arr) {
+  const result = [...arr];
 
-  isPrime[0] = false;
-  isPrime[1] = false;
-
-  for (let i = 2; i * i <= n; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        isPrime[j] = false;
+  for (let i = 0; i < result.length; i++) {
+    for (let j = 0; j < result.length - i - 1; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]];
       }
     }
   }
 
-  return isPrime
-    .map((value, index) => (value ? index : null))
-    .filter(value => value !== null);
+  return result;
 }
 ```
 
