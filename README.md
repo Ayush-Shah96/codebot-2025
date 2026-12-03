@@ -2,46 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Union Find
+## 📌 Binary Search
 
-**Category:** Disjoint Set
+**Category:** Searching
 
-**Updated:** Wed, 02 Dec 2026 01:17:30 GMT
+**Updated:** Thu, 03 Dec 2026 01:38:42 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-class UnionFind {
-  constructor(n) {
-    this.parent = Array.from({ length: n }, (_, i) => i);
-    this.rank = Array(n).fill(0);
-  }
+function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
 
-  find(x) {
-    if (this.parent[x] !== x) {
-      this.parent[x] = this.find(this.parent[x]);
-    }
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
 
-    return this.parent[x];
-  }
+    if (arr[mid] === target) return mid;
 
-  union(a, b) {
-    const rootA = this.find(a);
-    const rootB = this.find(b);
-
-    if (rootA === rootB) return false;
-
-    if (this.rank[rootA] < this.rank[rootB]) {
-      this.parent[rootA] = rootB;
-    } else if (this.rank[rootA] > this.rank[rootB]) {
-      this.parent[rootB] = rootA;
+    if (arr[mid] < target) {
+      left = mid + 1;
     } else {
-      this.parent[rootB] = rootA;
-      this.rank[rootA]++;
+      right = mid - 1;
     }
-
-    return true;
   }
+
+  return -1;
 }
 ```
 
