@@ -2,29 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Binary Tree Inorder Traversal
+## 📌 Fibonacci
 
-**Category:** Binary Tree
+**Category:** Dynamic Programming
 
-**Updated:** Fri, 04 Dec 2026 03:55:16 GMT
+**Updated:** Fri, 04 Dec 2026 14:21:21 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function inorderTraversal(root) {
-  const result = [];
+function fibonacci(n) {
+  if (n <= 1) return n;
 
-  function traverse(node) {
-    if (!node) return;
+  let prev = 0;
+  let curr = 1;
 
-    traverse(node.left);
-    result.push(node.value);
-    traverse(node.right);
+  for (let i = 2; i <= n; i++) {
+    const next = prev + curr;
+    prev = curr;
+    curr = next;
   }
 
-  traverse(root);
-
-  return result;
+  return curr;
 }
 ```
 
