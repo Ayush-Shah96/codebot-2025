@@ -2,28 +2,27 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Fibonacci
+## 📌 Bubble Sort
 
-**Category:** Dynamic Programming
+**Category:** Sorting
 
-**Updated:** Fri, 04 Dec 2026 14:21:21 GMT
+**Updated:** Fri, 04 Dec 2026 22:19:23 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function fibonacci(n) {
-  if (n <= 1) return n;
+function bubbleSort(arr) {
+  const result = [...arr];
 
-  let prev = 0;
-  let curr = 1;
-
-  for (let i = 2; i <= n; i++) {
-    const next = prev + curr;
-    prev = curr;
-    curr = next;
+  for (let i = 0; i < result.length; i++) {
+    for (let j = 0; j < result.length - i - 1; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]];
+      }
+    }
   }
 
-  return curr;
+  return result;
 }
 ```
 
