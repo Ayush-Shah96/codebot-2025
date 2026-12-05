@@ -2,31 +2,31 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Quick Sort
+## 📌 Selection Sort
 
 **Category:** Sorting
 
-**Updated:** Sat, 05 Dec 2026 17:45:24 GMT
+**Updated:** Sat, 05 Dec 2026 23:51:07 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function quickSort(arr) {
-  if (arr.length <= 1) return arr;
+function selectionSort(arr) {
+  const result = [...arr];
 
-  const pivot = arr[arr.length - 1];
-  const left = [];
-  const right = [];
+  for (let i = 0; i < result.length; i++) {
+    let minIndex = i;
 
-  for (let i = 0; i < arr.length - 1; i++) {
-    if (arr[i] < pivot) {
-      left.push(arr[i]);
-    } else {
-      right.push(arr[i]);
+    for (let j = i + 1; j < result.length; j++) {
+      if (result[j] < result[minIndex]) {
+        minIndex = j;
+      }
     }
+
+    [result[i], result[minIndex]] = [result[minIndex], result[i]];
   }
 
-  return [...quickSort(left), pivot, ...quickSort(right)];
+  return result;
 }
 ```
 
