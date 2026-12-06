@@ -2,28 +2,24 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Selection Sort
+## 📌 Bubble Sort
 
 **Category:** Sorting
 
-**Updated:** Sat, 05 Dec 2026 23:51:07 GMT
+**Updated:** Sun, 06 Dec 2026 05:56:06 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function selectionSort(arr) {
+function bubbleSort(arr) {
   const result = [...arr];
 
   for (let i = 0; i < result.length; i++) {
-    let minIndex = i;
-
-    for (let j = i + 1; j < result.length; j++) {
-      if (result[j] < result[minIndex]) {
-        minIndex = j;
+    for (let j = 0; j < result.length - i - 1; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]];
       }
     }
-
-    [result[i], result[minIndex]] = [result[minIndex], result[i]];
   }
 
   return result;
