@@ -2,29 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Detect Cycle in Linked List
+## 📌 Sieve of Eratosthenes
 
-**Category:** Linked List
+**Category:** Math
 
-**Updated:** Tue, 08 Dec 2026 09:55:34 GMT
+**Updated:** Tue, 08 Dec 2026 23:08:34 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function hasCycle(head) {
-  let slow = head;
-  let fast = head;
+function findPrimes(n) {
+  const isPrime = Array(n + 1).fill(true);
 
-  while (fast && fast.next) {
-    slow = slow.next;
-    fast = fast.next.next;
+  isPrime[0] = false;
+  isPrime[1] = false;
 
-    if (slow === fast) {
-      return true;
+  for (let i = 2; i * i <= n; i++) {
+    if (isPrime[i]) {
+      for (let j = i * i; j <= n; j += i) {
+        isPrime[j] = false;
+      }
     }
   }
 
-  return false;
+  return isPrime
+    .map((value, index) => (value ? index : null))
+    .filter(value => value !== null);
 }
 ```
 
