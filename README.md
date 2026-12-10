@@ -2,46 +2,34 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Union Find
+## 📌 Valid Parentheses
 
-**Category:** Disjoint Set
+**Category:** Stack
 
-**Updated:** Thu, 10 Dec 2026 02:27:19 GMT
+**Updated:** Thu, 10 Dec 2026 17:44:43 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-class UnionFind {
-  constructor(n) {
-    this.parent = Array.from({ length: n }, (_, i) => i);
-    this.rank = Array(n).fill(0);
-  }
+function isValid(s) {
+  const stack = [];
+  const pairs = {
+    ")": "(",
+    "}": "{",
+    "]": "["
+  };
 
-  find(x) {
-    if (this.parent[x] !== x) {
-      this.parent[x] = this.find(this.parent[x]);
-    }
-
-    return this.parent[x];
-  }
-
-  union(a, b) {
-    const rootA = this.find(a);
-    const rootB = this.find(b);
-
-    if (rootA === rootB) return false;
-
-    if (this.rank[rootA] < this.rank[rootB]) {
-      this.parent[rootA] = rootB;
-    } else if (this.rank[rootA] > this.rank[rootB]) {
-      this.parent[rootB] = rootA;
+  for (const char of s) {
+    if (["(", "{", "["].includes(char)) {
+      stack.push(char);
     } else {
-      this.parent[rootB] = rootA;
-      this.rank[rootA]++;
+      if (stack.pop() !== pairs[char]) {
+        return false;
+      }
     }
-
-    return true;
   }
+
+  return stack.length === 0;
 }
 ```
 
