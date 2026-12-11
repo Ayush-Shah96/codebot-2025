@@ -2,34 +2,31 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Valid Parentheses
+## 📌 Quick Sort
 
-**Category:** Stack
+**Category:** Sorting
 
-**Updated:** Thu, 10 Dec 2026 17:44:43 GMT
+**Updated:** Fri, 11 Dec 2026 08:54:52 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function isValid(s) {
-  const stack = [];
-  const pairs = {
-    ")": "(",
-    "}": "{",
-    "]": "["
-  };
+function quickSort(arr) {
+  if (arr.length <= 1) return arr;
 
-  for (const char of s) {
-    if (["(", "{", "["].includes(char)) {
-      stack.push(char);
+  const pivot = arr[arr.length - 1];
+  const left = [];
+  const right = [];
+
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] < pivot) {
+      left.push(arr[i]);
     } else {
-      if (stack.pop() !== pairs[char]) {
-        return false;
-      }
+      right.push(arr[i]);
     }
   }
 
-  return stack.length === 0;
+  return [...quickSort(left), pivot, ...quickSort(right)];
 }
 ```
 
