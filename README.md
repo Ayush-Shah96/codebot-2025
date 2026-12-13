@@ -2,32 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Sieve of Eratosthenes
+## 📌 Fibonacci
 
-**Category:** Math
+**Category:** Dynamic Programming
 
-**Updated:** Sat, 12 Dec 2026 17:44:49 GMT
+**Updated:** Sun, 13 Dec 2026 07:19:41 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function findPrimes(n) {
-  const isPrime = Array(n + 1).fill(true);
+function fibonacci(n) {
+  if (n <= 1) return n;
 
-  isPrime[0] = false;
-  isPrime[1] = false;
+  let prev = 0;
+  let curr = 1;
 
-  for (let i = 2; i * i <= n; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        isPrime[j] = false;
-      }
-    }
+  for (let i = 2; i <= n; i++) {
+    const next = prev + curr;
+    prev = curr;
+    curr = next;
   }
 
-  return isPrime
-    .map((value, index) => (value ? index : null))
-    .filter(value => value !== null);
+  return curr;
 }
 ```
 
