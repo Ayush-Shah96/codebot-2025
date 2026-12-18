@@ -2,38 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Binary Tree Level Order Traversal
+## 📌 Binary Search
 
-**Category:** Binary Tree
+**Category:** Searching
 
-**Updated:** Thu, 17 Dec 2026 21:48:00 GMT
+**Updated:** Fri, 18 Dec 2026 04:01:16 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function levelOrder(root) {
-  if (!root) return [];
+function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
 
-  const result = [];
-  const queue = [root];
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
 
-  while (queue.length > 0) {
-    const levelSize = queue.length;
-    const level = [];
+    if (arr[mid] === target) return mid;
 
-    for (let i = 0; i < levelSize; i++) {
-      const node = queue.shift();
-
-      level.push(node.value);
-
-      if (node.left) queue.push(node.left);
-      if (node.right) queue.push(node.right);
+    if (arr[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
     }
-
-    result.push(level);
   }
 
-  return result;
+  return -1;
 }
 ```
 
