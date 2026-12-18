@@ -2,32 +2,34 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Binary Search
+## 📌 Valid Parentheses
 
-**Category:** Searching
+**Category:** Stack
 
-**Updated:** Fri, 18 Dec 2026 04:01:16 GMT
+**Updated:** Fri, 18 Dec 2026 12:00:17 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function binarySearch(arr, target) {
-  let left = 0;
-  let right = arr.length - 1;
+function isValid(s) {
+  const stack = [];
+  const pairs = {
+    ")": "(",
+    "}": "{",
+    "]": "["
+  };
 
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-
-    if (arr[mid] === target) return mid;
-
-    if (arr[mid] < target) {
-      left = mid + 1;
+  for (const char of s) {
+    if (["(", "{", "["].includes(char)) {
+      stack.push(char);
     } else {
-      right = mid - 1;
+      if (stack.pop() !== pairs[char]) {
+        return false;
+      }
     }
   }
 
-  return -1;
+  return stack.length === 0;
 }
 ```
 
