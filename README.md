@@ -2,34 +2,29 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Valid Parentheses
+## 📌 Detect Cycle in Linked List
 
-**Category:** Stack
+**Category:** Linked List
 
-**Updated:** Fri, 18 Dec 2026 12:00:17 GMT
+**Updated:** Fri, 18 Dec 2026 17:38:51 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function isValid(s) {
-  const stack = [];
-  const pairs = {
-    ")": "(",
-    "}": "{",
-    "]": "["
-  };
+function hasCycle(head) {
+  let slow = head;
+  let fast = head;
 
-  for (const char of s) {
-    if (["(", "{", "["].includes(char)) {
-      stack.push(char);
-    } else {
-      if (stack.pop() !== pairs[char]) {
-        return false;
-      }
+  while (fast && fast.next) {
+    slow = slow.next;
+    fast = fast.next.next;
+
+    if (slow === fast) {
+      return true;
     }
   }
 
-  return stack.length === 0;
+  return false;
 }
 ```
 
