@@ -2,24 +2,27 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Depth First Search
+## 📌 Bubble Sort
 
-**Category:** Graph Traversal
+**Category:** Sorting
 
-**Updated:** Sat, 19 Dec 2026 20:53:58 GMT
+**Updated:** Sat, 19 Dec 2026 23:43:51 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function dfs(graph, start, visited = new Set()) {
-  if (visited.has(start)) return;
+function bubbleSort(arr) {
+  const result = [...arr];
 
-  visited.add(start);
-  console.log(start);
-
-  for (const neighbor of graph[start]) {
-    dfs(graph, neighbor, visited);
+  for (let i = 0; i < result.length; i++) {
+    for (let j = 0; j < result.length - i - 1; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]];
+      }
+    }
   }
+
+  return result;
 }
 ```
 
