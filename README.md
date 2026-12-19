@@ -2,25 +2,24 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Kadane's Algorithm
+## 📌 Depth First Search
 
-**Category:** Arrays
+**Category:** Graph Traversal
 
-**Updated:** Sat, 19 Dec 2026 16:33:23 GMT
+**Updated:** Sat, 19 Dec 2026 20:53:58 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function maxSubarraySum(arr) {
-  let current = arr[0];
-  let maximum = arr[0];
+function dfs(graph, start, visited = new Set()) {
+  if (visited.has(start)) return;
 
-  for (let i = 1; i < arr.length; i++) {
-    current = Math.max(arr[i], current + arr[i]);
-    maximum = Math.max(maximum, current);
+  visited.add(start);
+  console.log(start);
+
+  for (const neighbor of graph[start]) {
+    dfs(graph, neighbor, visited);
   }
-
-  return maximum;
 }
 ```
 
