@@ -2,25 +2,29 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Kadane's Algorithm
+## 📌 Two Sum
 
 **Category:** Arrays
 
-**Updated:** Sun, 20 Dec 2026 03:45:35 GMT
+**Updated:** Sun, 20 Dec 2026 11:40:30 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function maxSubarraySum(arr) {
-  let current = arr[0];
-  let maximum = arr[0];
+function twoSum(nums, target) {
+  const map = new Map();
 
-  for (let i = 1; i < arr.length; i++) {
-    current = Math.max(arr[i], current + arr[i]);
-    maximum = Math.max(maximum, current);
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+
+    map.set(nums[i], i);
   }
 
-  return maximum;
+  return [];
 }
 ```
 
