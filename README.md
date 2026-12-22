@@ -2,29 +2,21 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Detect Cycle in Linked List
+## 📌 Greatest Common Divisor
 
-**Category:** Linked List
+**Category:** Math
 
-**Updated:** Mon, 21 Dec 2026 22:23:05 GMT
+**Updated:** Tue, 22 Dec 2026 05:39:43 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function hasCycle(head) {
-  let slow = head;
-  let fast = head;
-
-  while (fast && fast.next) {
-    slow = slow.next;
-    fast = fast.next.next;
-
-    if (slow === fast) {
-      return true;
-    }
+function gcd(a, b) {
+  while (b !== 0) {
+    [a, b] = [b, a % b];
   }
 
-  return false;
+  return Math.abs(a);
 }
 ```
 
