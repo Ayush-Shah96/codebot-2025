@@ -2,21 +2,27 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Greatest Common Divisor
+## 📌 Bubble Sort
 
-**Category:** Math
+**Category:** Sorting
 
-**Updated:** Tue, 22 Dec 2026 05:39:43 GMT
+**Updated:** Tue, 22 Dec 2026 13:31:27 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function bubbleSort(arr) {
+  const result = [...arr];
+
+  for (let i = 0; i < result.length; i++) {
+    for (let j = 0; j < result.length - i - 1; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]];
+      }
+    }
   }
 
-  return Math.abs(a);
+  return result;
 }
 ```
 
