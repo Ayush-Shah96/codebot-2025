@@ -2,27 +2,31 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Bubble Sort
+## 📌 Quick Sort
 
 **Category:** Sorting
 
-**Updated:** Tue, 22 Dec 2026 13:31:27 GMT
+**Updated:** Tue, 22 Dec 2026 20:41:16 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function bubbleSort(arr) {
-  const result = [...arr];
+function quickSort(arr) {
+  if (arr.length <= 1) return arr;
 
-  for (let i = 0; i < result.length; i++) {
-    for (let j = 0; j < result.length - i - 1; j++) {
-      if (result[j] > result[j + 1]) {
-        [result[j], result[j + 1]] = [result[j + 1], result[j]];
-      }
+  const pivot = arr[arr.length - 1];
+  const left = [];
+  const right = [];
+
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] < pivot) {
+      left.push(arr[i]);
+    } else {
+      right.push(arr[i]);
     }
   }
 
-  return result;
+  return [...quickSort(left), pivot, ...quickSort(right)];
 }
 ```
 
