@@ -2,40 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Merge Sort
+## 📌 Reverse Linked List
 
-**Category:** Sorting
+**Category:** Linked List
 
-**Updated:** Wed, 23 Dec 2026 09:36:11 GMT
+**Updated:** Wed, 23 Dec 2026 18:41:22 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function mergeSort(arr) {
-  if (arr.length <= 1) return arr;
+function reverseLinkedList(head) {
+  let previous = null;
+  let current = head;
 
-  const mid = Math.floor(arr.length / 2);
+  while (current !== null) {
+    const next = current.next;
 
-  const left = mergeSort(arr.slice(0, mid));
-  const right = mergeSort(arr.slice(mid));
-
-  return merge(left, right);
-}
-
-function merge(left, right) {
-  const result = [];
-  let i = 0;
-  let j = 0;
-
-  while (i < left.length && j < right.length) {
-    if (left[i] < right[j]) {
-      result.push(left[i++]);
-    } else {
-      result.push(right[j++]);
-    }
+    current.next = previous;
+    previous = current;
+    current = next;
   }
 
-  return [...result, ...left.slice(i), ...right.slice(j)];
+  return previous;
 }
 ```
 
