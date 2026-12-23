@@ -2,31 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Quick Sort
+## 📌 Fibonacci
 
-**Category:** Sorting
+**Category:** Dynamic Programming
 
-**Updated:** Tue, 22 Dec 2026 20:41:16 GMT
+**Updated:** Wed, 23 Dec 2026 01:02:54 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function quickSort(arr) {
-  if (arr.length <= 1) return arr;
+function fibonacci(n) {
+  if (n <= 1) return n;
 
-  const pivot = arr[arr.length - 1];
-  const left = [];
-  const right = [];
+  let prev = 0;
+  let curr = 1;
 
-  for (let i = 0; i < arr.length - 1; i++) {
-    if (arr[i] < pivot) {
-      left.push(arr[i]);
-    } else {
-      right.push(arr[i]);
-    }
+  for (let i = 2; i <= n; i++) {
+    const next = prev + curr;
+    prev = curr;
+    curr = next;
   }
 
-  return [...quickSort(left), pivot, ...quickSort(right)];
+  return curr;
 }
 ```
 
