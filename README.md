@@ -2,28 +2,40 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Fibonacci
+## 📌 Merge Sort
 
-**Category:** Dynamic Programming
+**Category:** Sorting
 
-**Updated:** Wed, 23 Dec 2026 01:02:54 GMT
+**Updated:** Wed, 23 Dec 2026 09:36:11 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function fibonacci(n) {
-  if (n <= 1) return n;
+function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
 
-  let prev = 0;
-  let curr = 1;
+  const mid = Math.floor(arr.length / 2);
 
-  for (let i = 2; i <= n; i++) {
-    const next = prev + curr;
-    prev = curr;
-    curr = next;
+  const left = mergeSort(arr.slice(0, mid));
+  const right = mergeSort(arr.slice(mid));
+
+  return merge(left, right);
+}
+
+function merge(left, right) {
+  const result = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < left.length && j < right.length) {
+    if (left[i] < right[j]) {
+      result.push(left[i++]);
+    } else {
+      result.push(right[j++]);
+    }
   }
 
-  return curr;
+  return [...result, ...left.slice(i), ...right.slice(j)];
 }
 ```
 
