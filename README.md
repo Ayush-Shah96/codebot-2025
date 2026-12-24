@@ -2,28 +2,28 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Reverse Linked List
+## 📌 Fibonacci
 
-**Category:** Linked List
+**Category:** Dynamic Programming
 
-**Updated:** Wed, 23 Dec 2026 18:41:22 GMT
+**Updated:** Thu, 24 Dec 2026 01:10:28 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function reverseLinkedList(head) {
-  let previous = null;
-  let current = head;
+function fibonacci(n) {
+  if (n <= 1) return n;
 
-  while (current !== null) {
-    const next = current.next;
+  let prev = 0;
+  let curr = 1;
 
-    current.next = previous;
-    previous = current;
-    current = next;
+  for (let i = 2; i <= n; i++) {
+    const next = prev + curr;
+    prev = curr;
+    curr = next;
   }
 
-  return previous;
+  return curr;
 }
 ```
 
