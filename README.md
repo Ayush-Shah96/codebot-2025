@@ -2,28 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Fibonacci
+## 📌 Sliding Window
 
-**Category:** Dynamic Programming
+**Category:** Arrays
 
-**Updated:** Thu, 24 Dec 2026 01:10:28 GMT
+**Updated:** Thu, 24 Dec 2026 09:52:10 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function fibonacci(n) {
-  if (n <= 1) return n;
+function maxSumSubarray(arr, k) {
+  if (arr.length < k) return null;
 
-  let prev = 0;
-  let curr = 1;
+  let windowSum = 0;
 
-  for (let i = 2; i <= n; i++) {
-    const next = prev + curr;
-    prev = curr;
-    curr = next;
+  for (let i = 0; i < k; i++) {
+    windowSum += arr[i];
   }
 
-  return curr;
+  let maximum = windowSum;
+
+  for (let i = k; i < arr.length; i++) {
+    windowSum += arr[i] - arr[i - k];
+    maximum = Math.max(maximum, windowSum);
+  }
+
+  return maximum;
 }
 ```
 
