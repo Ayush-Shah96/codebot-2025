@@ -2,31 +2,21 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Quick Sort
+## 📌 Greatest Common Divisor
 
-**Category:** Sorting
+**Category:** Math
 
-**Updated:** Fri, 25 Dec 2026 09:54:41 GMT
+**Updated:** Fri, 25 Dec 2026 18:21:18 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function quickSort(arr) {
-  if (arr.length <= 1) return arr;
-
-  const pivot = arr[arr.length - 1];
-  const left = [];
-  const right = [];
-
-  for (let i = 0; i < arr.length - 1; i++) {
-    if (arr[i] < pivot) {
-      left.push(arr[i]);
-    } else {
-      right.push(arr[i]);
-    }
+function gcd(a, b) {
+  while (b !== 0) {
+    [a, b] = [b, a % b];
   }
 
-  return [...quickSort(left), pivot, ...quickSort(right)];
+  return Math.abs(a);
 }
 ```
 
