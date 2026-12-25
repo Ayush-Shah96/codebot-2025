@@ -2,28 +2,31 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Reverse Linked List
+## 📌 Quick Sort
 
-**Category:** Linked List
+**Category:** Sorting
 
-**Updated:** Fri, 25 Dec 2026 01:04:51 GMT
+**Updated:** Fri, 25 Dec 2026 09:54:41 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function reverseLinkedList(head) {
-  let previous = null;
-  let current = head;
+function quickSort(arr) {
+  if (arr.length <= 1) return arr;
 
-  while (current !== null) {
-    const next = current.next;
+  const pivot = arr[arr.length - 1];
+  const left = [];
+  const right = [];
 
-    current.next = previous;
-    previous = current;
-    current = next;
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] < pivot) {
+      left.push(arr[i]);
+    } else {
+      right.push(arr[i]);
+    }
   }
 
-  return previous;
+  return [...quickSort(left), pivot, ...quickSort(right)];
 }
 ```
 
