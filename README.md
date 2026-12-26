@@ -2,36 +2,25 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Topological Sort
+## 📌 Kadane's Algorithm
 
-**Category:** Graph
+**Category:** Arrays
 
-**Updated:** Sat, 26 Dec 2026 17:21:13 GMT
+**Updated:** Sat, 26 Dec 2026 21:24:53 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function topologicalSort(graph) {
-  const visited = new Set();
-  const result = [];
+function maxSubarraySum(arr) {
+  let current = arr[0];
+  let maximum = arr[0];
 
-  function dfs(node) {
-    if (visited.has(node)) return;
-
-    visited.add(node);
-
-    for (const neighbor of graph[node] || []) {
-      dfs(neighbor);
-    }
-
-    result.push(node);
+  for (let i = 1; i < arr.length; i++) {
+    current = Math.max(arr[i], current + arr[i]);
+    maximum = Math.max(maximum, current);
   }
 
-  for (const node in graph) {
-    dfs(node);
-  }
-
-  return result.reverse();
+  return maximum;
 }
 ```
 
