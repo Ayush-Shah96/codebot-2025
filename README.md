@@ -2,52 +2,36 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Dijkstra's Algorithm
+## 📌 Topological Sort
 
 **Category:** Graph
 
-**Updated:** Sat, 26 Dec 2026 09:27:14 GMT
+**Updated:** Sat, 26 Dec 2026 17:21:13 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function dijkstra(graph, start) {
-  const distances = {};
+function topologicalSort(graph) {
   const visited = new Set();
+  const result = [];
+
+  function dfs(node) {
+    if (visited.has(node)) return;
+
+    visited.add(node);
+
+    for (const neighbor of graph[node] || []) {
+      dfs(neighbor);
+    }
+
+    result.push(node);
+  }
 
   for (const node in graph) {
-    distances[node] = Infinity;
+    dfs(node);
   }
 
-  distances[start] = 0;
-
-  while (visited.size < Object.keys(graph).length) {
-    let current = null;
-
-    for (const node in distances) {
-      if (
-        !visited.has(node) &&
-        (current === null || distances[node] < distances[current])
-      ) {
-        current = node;
-      }
-    }
-
-    if (current === null) break;
-
-    visited.add(current);
-
-    for (const neighbor in graph[current]) {
-      const distance =
-        distances[current] + graph[current][neighbor];
-
-      if (distance < distances[neighbor]) {
-        distances[neighbor] = distance;
-      }
-    }
-  }
-
-  return distances;
+  return result.reverse();
 }
 ```
 
