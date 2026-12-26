@@ -2,32 +2,52 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Sliding Window
+## 📌 Dijkstra's Algorithm
 
-**Category:** Arrays
+**Category:** Graph
 
-**Updated:** Sat, 26 Dec 2026 00:55:31 GMT
+**Updated:** Sat, 26 Dec 2026 09:27:14 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function maxSumSubarray(arr, k) {
-  if (arr.length < k) return null;
+function dijkstra(graph, start) {
+  const distances = {};
+  const visited = new Set();
 
-  let windowSum = 0;
-
-  for (let i = 0; i < k; i++) {
-    windowSum += arr[i];
+  for (const node in graph) {
+    distances[node] = Infinity;
   }
 
-  let maximum = windowSum;
+  distances[start] = 0;
 
-  for (let i = k; i < arr.length; i++) {
-    windowSum += arr[i] - arr[i - k];
-    maximum = Math.max(maximum, windowSum);
+  while (visited.size < Object.keys(graph).length) {
+    let current = null;
+
+    for (const node in distances) {
+      if (
+        !visited.has(node) &&
+        (current === null || distances[node] < distances[current])
+      ) {
+        current = node;
+      }
+    }
+
+    if (current === null) break;
+
+    visited.add(current);
+
+    for (const neighbor in graph[current]) {
+      const distance =
+        distances[current] + graph[current][neighbor];
+
+      if (distance < distances[neighbor]) {
+        distances[neighbor] = distance;
+      }
+    }
   }
 
-  return maximum;
+  return distances;
 }
 ```
 
