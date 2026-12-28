@@ -2,36 +2,32 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Topological Sort
+## 📌 Sieve of Eratosthenes
 
-**Category:** Graph
+**Category:** Math
 
-**Updated:** Sun, 27 Dec 2026 19:26:32 GMT
+**Updated:** Mon, 28 Dec 2026 00:35:52 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function topologicalSort(graph) {
-  const visited = new Set();
-  const result = [];
+function findPrimes(n) {
+  const isPrime = Array(n + 1).fill(true);
 
-  function dfs(node) {
-    if (visited.has(node)) return;
+  isPrime[0] = false;
+  isPrime[1] = false;
 
-    visited.add(node);
-
-    for (const neighbor of graph[node] || []) {
-      dfs(neighbor);
+  for (let i = 2; i * i <= n; i++) {
+    if (isPrime[i]) {
+      for (let j = i * i; j <= n; j += i) {
+        isPrime[j] = false;
+      }
     }
-
-    result.push(node);
   }
 
-  for (const node in graph) {
-    dfs(node);
-  }
-
-  return result.reverse();
+  return isPrime
+    .map((value, index) => (value ? index : null))
+    .filter(value => value !== null);
 }
 ```
 
