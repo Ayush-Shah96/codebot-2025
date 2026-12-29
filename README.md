@@ -2,36 +2,47 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Topological Sort
+## 📌 Heap Sort
 
-**Category:** Graph
+**Category:** Sorting
 
-**Updated:** Mon, 28 Dec 2026 21:59:50 GMT
+**Updated:** Tue, 29 Dec 2026 05:59:35 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function topologicalSort(graph) {
-  const visited = new Set();
-  const result = [];
+function heapSort(arr) {
+  const result = [...arr];
 
-  function dfs(node) {
-    if (visited.has(node)) return;
+  function heapify(n, i) {
+    let largest = i;
+    const left = 2 * i + 1;
+    const right = 2 * i + 2;
 
-    visited.add(node);
-
-    for (const neighbor of graph[node] || []) {
-      dfs(neighbor);
+    if (left < n && result[left] > result[largest]) {
+      largest = left;
     }
 
-    result.push(node);
+    if (right < n && result[right] > result[largest]) {
+      largest = right;
+    }
+
+    if (largest !== i) {
+      [result[i], result[largest]] = [result[largest], result[i]];
+      heapify(n, largest);
+    }
   }
 
-  for (const node in graph) {
-    dfs(node);
+  for (let i = Math.floor(result.length / 2) - 1; i >= 0; i--) {
+    heapify(result.length, i);
   }
 
-  return result.reverse();
+  for (let i = result.length - 1; i > 0; i--) {
+    [result[0], result[i]] = [result[i], result[0]];
+    heapify(i, 0);
+  }
+
+  return result;
 }
 ```
 
