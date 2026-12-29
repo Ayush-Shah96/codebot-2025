@@ -2,25 +2,40 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Kadane's Algorithm
+## 📌 Merge Sort
 
-**Category:** Arrays
+**Category:** Sorting
 
-**Updated:** Tue, 29 Dec 2026 14:52:44 GMT
+**Updated:** Tue, 29 Dec 2026 21:44:28 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function maxSubarraySum(arr) {
-  let current = arr[0];
-  let maximum = arr[0];
+function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
 
-  for (let i = 1; i < arr.length; i++) {
-    current = Math.max(arr[i], current + arr[i]);
-    maximum = Math.max(maximum, current);
+  const mid = Math.floor(arr.length / 2);
+
+  const left = mergeSort(arr.slice(0, mid));
+  const right = mergeSort(arr.slice(mid));
+
+  return merge(left, right);
+}
+
+function merge(left, right) {
+  const result = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < left.length && j < right.length) {
+    if (left[i] < right[j]) {
+      result.push(left[i++]);
+    } else {
+      result.push(right[j++]);
+    }
   }
 
-  return maximum;
+  return [...result, ...left.slice(i), ...right.slice(j)];
 }
 ```
 
