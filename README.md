@@ -2,40 +2,29 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Merge Sort
+## 📌 Detect Cycle in Linked List
 
-**Category:** Sorting
+**Category:** Linked List
 
-**Updated:** Tue, 29 Dec 2026 21:44:28 GMT
+**Updated:** Wed, 30 Dec 2026 05:02:42 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function mergeSort(arr) {
-  if (arr.length <= 1) return arr;
+function hasCycle(head) {
+  let slow = head;
+  let fast = head;
 
-  const mid = Math.floor(arr.length / 2);
+  while (fast && fast.next) {
+    slow = slow.next;
+    fast = fast.next.next;
 
-  const left = mergeSort(arr.slice(0, mid));
-  const right = mergeSort(arr.slice(mid));
-
-  return merge(left, right);
-}
-
-function merge(left, right) {
-  const result = [];
-  let i = 0;
-  let j = 0;
-
-  while (i < left.length && j < right.length) {
-    if (left[i] < right[j]) {
-      result.push(left[i++]);
-    } else {
-      result.push(right[j++]);
+    if (slow === fast) {
+      return true;
     }
   }
 
-  return [...result, ...left.slice(i), ...right.slice(j)];
+  return false;
 }
 ```
 
