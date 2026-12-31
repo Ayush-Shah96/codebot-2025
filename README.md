@@ -2,31 +2,21 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Insertion Sort
+## 📌 Greatest Common Divisor
 
-**Category:** Sorting
+**Category:** Math
 
-**Updated:** Thu, 31 Dec 2026 05:06:27 GMT
+**Updated:** Thu, 31 Dec 2026 13:55:41 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function insertionSort(arr) {
-  const result = [...arr];
-
-  for (let i = 1; i < result.length; i++) {
-    const current = result[i];
-    let j = i - 1;
-
-    while (j >= 0 && result[j] > current) {
-      result[j + 1] = result[j];
-      j--;
-    }
-
-    result[j + 1] = current;
+function gcd(a, b) {
+  while (b !== 0) {
+    [a, b] = [b, a % b];
   }
 
-  return result;
+  return Math.abs(a);
 }
 ```
 
