@@ -2,29 +2,31 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Detect Cycle in Linked List
+## 📌 Breadth First Search
 
-**Category:** Linked List
+**Category:** Graph Traversal
 
-**Updated:** Fri, 01 Jan 2027 14:32:26 GMT
+**Updated:** Fri, 01 Jan 2027 21:35:08 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function hasCycle(head) {
-  let slow = head;
-  let fast = head;
+function bfs(graph, start) {
+  const queue = [start];
+  const visited = new Set([start]);
 
-  while (fast && fast.next) {
-    slow = slow.next;
-    fast = fast.next.next;
+  while (queue.length > 0) {
+    const node = queue.shift();
 
-    if (slow === fast) {
-      return true;
+    console.log(node);
+
+    for (const neighbor of graph[node]) {
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        queue.push(neighbor);
+      }
     }
   }
-
-  return false;
 }
 ```
 
