@@ -2,31 +2,38 @@
 
 > Automatically updated every 3 hours 🤖
 
-## 📌 Breadth First Search
+## 📌 Binary Tree Level Order Traversal
 
-**Category:** Graph Traversal
+**Category:** Binary Tree
 
-**Updated:** Fri, 01 Jan 2027 21:35:08 GMT
+**Updated:** Sat, 02 Jan 2027 04:56:30 GMT
 
 ### 💻 JavaScript Implementation
 
 ```javascript
-function bfs(graph, start) {
-  const queue = [start];
-  const visited = new Set([start]);
+function levelOrder(root) {
+  if (!root) return [];
+
+  const result = [];
+  const queue = [root];
 
   while (queue.length > 0) {
-    const node = queue.shift();
+    const levelSize = queue.length;
+    const level = [];
 
-    console.log(node);
+    for (let i = 0; i < levelSize; i++) {
+      const node = queue.shift();
 
-    for (const neighbor of graph[node]) {
-      if (!visited.has(neighbor)) {
-        visited.add(neighbor);
-        queue.push(neighbor);
-      }
+      level.push(node.value);
+
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
     }
+
+    result.push(level);
   }
+
+  return result;
 }
 ```
 
